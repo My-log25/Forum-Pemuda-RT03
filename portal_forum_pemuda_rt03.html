@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Pemuda RT03 | Portal Resmi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#070707',
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+
+        /* Subtle Grid Background Pattern */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(220, 38, 38, 0.15) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Print Styles for Report Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-report-area, #printable-report-area * {
+                visibility: visible;
+            }
+            #printable-report-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased selection:bg-crimson-600 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. NAVBAR NAVIGATION (STICKY) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-dark-900/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-500 to-crimson-700 flex items-center justify-center shadow-lg shadow-crimson-600/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">FORUM PEMUDA <span class="text-crimson-500">RT03</span></span>
+                        <span class="text-[11px] text-gray-400 tracking-widest uppercase font-medium">Wadah Pemuda Kreatif</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors">Beranda</a>
+                    <a href="#struktur" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors">Struktur & Anggota</a>
+                    <a href="#galeri" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors">Galeri Kegiatan</a>
+                    <a href="#laporan" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors">Laporan Kegiatan</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Trigger -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Tombol Login / Panel Admin -->
+                    <button id="admin-nav-btn" onclick="handleAdminNavClick()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-dark-800 hover:bg-dark-700 border border-white/15 hover:border-crimson-500/50 text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition-all">
+                        <i id="admin-nav-icon" class="fa-solid fa-lock text-crimson-500 text-xs"></i>
+                        <span id="admin-nav-text">Admin</span>
+                    </button>
+
+                    <!-- Tombol Lokasi Sekretariat -->
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold shadow-lg shadow-crimson-600/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-location-dot text-xs"></i>
+                        <span>Lokasi Sekretariat</span>
+                    </a>
+                    
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-white/10 text-gray-300 hover:text-white hover:border-crimson-500/50 transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+            <a href="#beranda" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-crimson-600/10 hover:text-crimson-500">Beranda</a>
+            <a href="#struktur" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-crimson-600/10 hover:text-crimson-500">Struktur & Anggota</a>
+            <a href="#galeri" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-crimson-600/10 hover:text-crimson-500">Galeri Kegiatan</a>
+            <a href="#laporan" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-crimson-600/10 hover:text-crimson-500">Laporan Kegiatan</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-crimson-600/10 hover:text-crimson-500">Kontak & Lokasi</a>
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <button onclick="handleAdminNavClick()" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-dark-700 border border-white/10 text-white font-semibold text-sm">
+                    <i class="fa-solid fa-user-shield text-crimson-500"></i>
+                    <span id="mobile-admin-text">Login Admin</span>
+                </button>
+                <a href="#kontak" class="mobile-nav-link w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-crimson-600 text-white font-semibold text-sm">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Lokasi Peta</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ADMIN CONTROL BAR (MUNCUL SAAT ADMIN LOGIN) ==================== -->
+    <div id="admin-control-bar" class="hidden sticky top-20 z-30 bg-gradient-to-r from-crimson-950 via-dark-900 to-crimson-950 border-b border-crimson-500/40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                <span class="px-2.5 py-1 rounded-md bg-crimson-600 text-white font-extrabold uppercase tracking-wider text-[11px]">Mode Admin Aktif</span>
+                <span class="text-gray-200">Anda dapat menambah atau menghapus data Anggota, Galeri Foto, dan Laporan Kegiatan.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="openAdminDashboard('member')" class="px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-plus text-crimson-400"></i>
+                    <span>+ Anggota</span>
+                </button>
+                <button onclick="openAdminDashboard('gallery')" class="px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-camera text-crimson-400"></i>
+                    <span>+ Foto Kegiatan</span>
+                </button>
+                <button onclick="openAdminDashboard('report')" class="px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-circle-plus text-crimson-400"></i>
+                    <span>+ Laporan</span>
+                </button>
+                <button onclick="openAdminDashboard('structure')" class="px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-sitemap text-crimson-400"></i>
+                    <span>Edit Struktur</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-700 border border-red-500/40 text-red-200 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="beranda" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden bg-grid-pattern">
+        <!-- Ambient Red Glow Effects -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-crimson-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-crimson-700/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson-600/10 border border-crimson-500/30 text-crimson-400 text-xs sm:text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
+                        <span>Wadah Kolaborasi & Aksi Nyata Pemuda</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12] mb-6">
+                        Belajar berkreasi, <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson-500 via-red-400 to-crimson-600">
+                            Jadikan masa muda penuh
+                        </span> Aksi.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Forum Pemuda RT03 adalah ruang inklusif bagi generasi muda di lingkungan RT03 untuk berinovasi, mengabdi pada masyarakat, membangun kemandirian ekonomi kreatif, serta menjaga solidaritas warga.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12">
+                        <a href="#laporan" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-crimson-600/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Lihat Laporan Program</span>
+                        </a>
+                        <a href="#struktur" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 border border-white/15 hover:border-crimson-500/50 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-users text-crimson-500"></i>
+                            <span>Struktur & Anggota</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Statistics -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-white">22<span class="text-crimson-500">+</span></div>
+                            <div class="text-xs sm:text-sm text-gray-400 mt-1">Anggota Aktif</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-white">8<span class="text-crimson-500">+</span></div>
+                            <div class="text-xs sm:text-sm text-gray-400 mt-1">Program Terlaksana</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-white">2020</div>
+                            <div class="text-xs sm:text-sm text-gray-400 mt-1">Tahun Berdiri</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-dark-700 to-dark-800 p-2 border border-white/10 shadow-2xl">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-dark-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" 
+                                alt="Kolaborasi Forum Pemuda RT03" 
+                                onerror="this.src='https://placehold.co/800x600/121212/ef4444?text=Forum+Pemuda+RT03'"
+                                class="w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/30 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-dark-900/90 backdrop-blur-md border border-white/10">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-crimson-500">Agenda Terdekat</span>
+                                        <h3 class="text-sm sm:text-base font-bold text-white mt-0.5">Festival Pemuda & Bazar UMKM 2026</h3>
+                                        <p class="text-xs text-gray-400 mt-0.5"><i class="fa-regular fa-calendar mr-1 text-crimson-500"></i> 28 Desember 2026 • Lapangan Utama</p>
+                                    </div>
+                                    <a href="#laporan" class="w-10 h-10 rounded-xl bg-crimson-600 hover:bg-crimson-500 flex items-center justify-center text-white shrink-0 transition-colors" title="Lihat Detail Agenda">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. STRUKTUR ORGANISASI & KEANGGOTAAN ==================== -->
+    <section id="struktur" class="py-20 bg-dark-800 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-crimson-500 font-bold tracking-wider uppercase text-xs sm:text-sm">Kepengurusan & Sumber Daya</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Struktur Organisasi & Keanggotaan</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                    Sinergi pengurus inti dan seluruh anggota aktif yang terbagi ke dalam empat divisi strategis untuk menggerakkan roda organisasi.
+                </p>
+            </div>
+
+            <!-- Bagan Pengurus Inti -->
+            <div class="mb-16">
+                <div class="flex items-center justify-center gap-2 mb-8">
+                    <div class="h-px w-12 bg-crimson-600"></div>
+                    <h3 class="text-lg font-bold text-white uppercase tracking-wider">Pengurus Inti Periode 2025–2027</h3>
+                    <div class="h-px w-12 bg-crimson-600"></div>
+                </div>
+
+                <!-- Top Hierarchy: Ketua & Wakil Ketua -->
+                <div id="structure-top-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Second Hierarchy: Sekretaris, Bendahara, Humas, Sosial & Lingkungan -->
+                <div id="structure-bottom-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Direktori Keanggotaan Aktif (Search + Foto, Nama, Tahun) -->
+            <div class="rounded-3xl bg-dark-900 border border-white/10 p-6 sm:p-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-users text-crimson-500"></i>
+                            <span>Direktori Anggota Aktif</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Daftar anggota aktif Forum Pemuda RT03 beserta tahun bergabung.</p>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="relative w-full lg:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="member-search" 
+                            placeholder="Cari nama atau tahun bergabung..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-dark-800 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-crimson-500 transition-colors"
+                        >
+                    </div>
+                </div>
+
+                <!-- Members Grid -->
+                <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="members-empty" class="hidden text-center py-10">
+                    <i class="fa-regular fa-face-frown text-3xl text-gray-600 mb-2"></i>
+                    <p class="text-gray-400 text-sm">Tidak ada anggota yang sesuai dengan pencarian Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERI FOTO KEGIATAN ==================== -->
+    <section id="galeri" class="py-20 bg-dark-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-crimson-500 font-bold tracking-wider uppercase text-xs sm:text-sm">Dokumentasi Aksi</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Galeri Foto Kegiatan</h2>
+                    <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl">
+                        Jejak langkah dan momen kebersamaan pemuda dalam setiap program sosial, pelatihan, olahraga, maupun rapat kerja.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-category="Semua" class="gal-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-crimson-600 text-white transition-all">Semua</button>
+                    <button data-category="Bakti Sosial" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-400 hover:text-white border border-white/10 transition-all">Bakti Sosial</button>
+                    <button data-category="Pelatihan" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-400 hover:text-white border border-white/10 transition-all">Pelatihan</button>
+                    <button data-category="Olahraga & Seni" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-400 hover:text-white border border-white/10 transition-all">Olahraga & Seni</button>
+                    <button data-category="Rapat Kerja" class="gal-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-400 hover:text-white border border-white/10 transition-all">Rapat Kerja</button>
+                </div>
+            </div>
+
+            <!-- Interactive Photo Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. LAPORAN KEGIATAN RUTIN & EVENT/ACARA ==================== -->
+    <section id="laporan" class="py-20 bg-dark-800 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-crimson-500 font-bold tracking-wider uppercase text-xs sm:text-sm">Transparansi & Akuntabilitas</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Laporan Kegiatan & Agenda Event</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                    Rekam jejak pelaksanaan program kerja rutin serta event akbar lengkap dengan status realisasi, jumlah partisipan, dan rincian evaluasi.
+                </p>
+            </div>
+
+            <!-- Tabs: Kegiatan Rutin vs Event / Acara Besar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-dark-900 p-3 rounded-2xl border border-white/10">
+                <div class="flex w-full sm:w-auto gap-2" id="report-tabs">
+                    <button data-type="rutin" class="rep-tab-btn flex-1 sm:flex-none px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-crimson-600 text-white shadow-lg shadow-crimson-600/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>Kegiatan Rutin</span>
+                    </button>
+                    <button data-type="event" class="rep-tab-btn flex-1 sm:flex-none px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-dark-800 text-gray-400 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Event / Acara Besar</span>
+                    </button>
+                </div>
+
+                <!-- Status Filter -->
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <label for="status-filter" class="text-xs text-gray-400 font-medium">Status:</label>
+                    <select id="status-filter" class="px-3.5 py-2.5 rounded-xl bg-dark-800 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-crimson-500">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Terlaksana">Terlaksana</option>
+                        <option value="Berjalan">Berjalan</option>
+                        <option value="Mendatang">Mendatang</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Structured Table / Responsive Cards Container -->
+            <div class="rounded-2xl bg-dark-900 border border-white/10 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 bg-dark-950/60 text-xs uppercase tracking-wider text-gray-400">
+                                <th class="py-4 px-6 font-semibold">Nama Kegiatan & Lokasi</th>
+                                <th class="py-4 px-6 font-semibold">Tanggal</th>
+                                <th class="py-4 px-6 font-semibold">Status</th>
+                                <th class="py-4 px-6 font-semibold">Ringkasan Hasil / Partisipan</th>
+                                <th class="py-4 px-6 font-semibold text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body" class="divide-y divide-white/5 text-sm">
+                            <!-- Rendered dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KONTAK, GOOGLE MAPS & FOOTER ==================== -->
+    <footer id="kontak" class="bg-dark-950 border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                
+                <!-- Left Column: Info Sekretariat, Jam Operasional & Medsos -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-crimson-600 flex items-center justify-center shadow-lg shadow-crimson-600/30">
+                            <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <!-- GANTI NAMA ORGANISASI DI SINI -->
+                            <span class="font-extrabold text-xl tracking-tight text-white block leading-none">FORUM PEMUDA <span class="text-crimson-500">RT03</span></span>
+                            <span class="text-xs text-gray-400 tracking-wider uppercase">Komunitas & Karang Taruna RT03</span>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Membangun ekosistem kepemudaan RT03 yang berdaya saing, peduli sosial, dan adaptif demi kemajuan lingkungan serta kesejahteraan warga sekitar.
+                    </p>
+
+                    <!-- GANTI ALAMAT, EMAIL, WHATSAPP & JAM OPERASIONAL DI SINI -->
+                    <div class="space-y-3.5 text-sm text-gray-300">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-crimson-500 mt-1"></i>
+                            <span>Sekretariat Forum Pemuda RT03, Kec. Ciawi, Kab. Tasikmalaya, Jawa Barat</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                    <!-- GANTI ALAMAT & WHATSAPP DI SINI -->
+                    <div class="space-y-3.5 text-sm text-gray-300">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-crimson-500 mt-1"></i>
+                            <span>Sekretariat Forum Pemuda RT03, Kec. Ciawi, Kab. Tasikmalaya, Jawa Barat</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-crimson-500"></i>
+                            <span>+62 812-3456-7890 (Humas & Informasi)</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="pt-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 block mb-3">Ikuti Kanal Resmi Kami</span>
+                        <div class="flex items-center gap-3">
+                            <a href="#kontak" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-crimson-600 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </a>
+                            <a href="#kontak" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-crimson-600 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                                <i class="fa-brands fa-tiktok text-lg"></i>
+                            </a>
+                            <a href="#kontak" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-dark-800 hover:bg-crimson-600 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                                <i class="fa-brands fa-facebook-f text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Google Maps Interaktif Sekretariat -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-3xl bg-dark-900 border border-white/10 p-4 sm:p-6 shadow-2xl h-full flex flex-col justify-between">
+                        <!-- Header Kartu Peta -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <div class="inline-flex items-center gap-2 text-crimson-500 text-xs font-bold uppercase tracking-wider mb-1">
+                                    <i class="fa-solid fa-map-pin"></i>
+                                    <span>Peta Lokasi Sekretariat</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Forum Pemuda RT03 — Pusat Kegiatan</h3>
+                            </div>
+                            <a 
+                                href="https://www.google.com/maps/place/Forum+Pamuda+RT03/@-7.1658589,108.1502201,18z/data=!4m6!3m5!1s0x2e6f4f000110c6a5:0x6a7ad0b412b51c39!8m2!3d-7.165335!4d108.1497658!16s%2Fg%2F11w96xvtxh" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-bold shadow-lg shadow-crimson-600/20 transition-all shrink-0"
+                            >
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Buka di Google Maps</span>
+                            </a>
+                        </div>
+
+                        <!-- Container Iframe Google Maps dengan Filter Dark-Mode -->
+                        <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-white/10 bg-dark-800">
+                            <iframe 
+                                title="Peta Lokasi Forum Pamuda RT03"
+                                src="https://maps.google.com/maps?q=-7.165335,108.1497658+(Forum%20Pamuda%20RT03)&t=&z=18&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-[95%]"
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+
+                        <!-- Info Tambahan Bawah Peta -->
+                        <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                            <span><i class="fa-solid fa-circle-info text-crimson-500 mr-1.5"></i>Gunakan dua jari atau scroll untuk memperbesar peta</span>
+                            <span class="text-gray-300 font-medium">Koordinat: -7.165335, 108.1497658 (Forum Pamuda RT03)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Forum Pemuda RT03. Hak Cipta Dilindungi Undang-Undang.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#beranda" class="hover:text-crimson-500 transition-colors">AD/ART Organisasi</a>
+                    <a href="#laporan" class="hover:text-crimson-500 transition-colors">Transparansi Dana</a>
+                    <a href="#struktur" class="hover:text-crimson-500 transition-colors">Struktur Pengurus</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: LIGHTBOX GALERI FOTO ==================== -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl rounded-3xl bg-dark-800 border border-white/15 overflow-hidden shadow-2xl animate-fadeIn">
+            <button onclick="closeGalleryModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-crimson-600 text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-7 bg-black flex items-center justify-center">
+                    <img id="modal-gal-img" src="" alt="Preview Kegiatan" class="w-full h-72 sm:h-96 md:h-full object-cover">
+                </div>
+                <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-gal-cat" class="inline-block px-3 py-1 rounded-lg bg-crimson-600/20 text-crimson-400 text-xs font-bold mb-3">Kategori</span>
+                        <h3 id="modal-gal-title" class="text-xl sm:text-2xl font-extrabold text-white leading-snug mb-3">Judul Kegiatan</h3>
+                        <div class="flex items-center gap-4 text-xs text-gray-400 mb-5 pb-4 border-b border-white/10">
+                            <span><i class="fa-regular fa-calendar text-crimson-500 mr-1.5"></i><span id="modal-gal-date">Tanggal</span></span>
+                            <span><i class="fa-solid fa-location-dot text-crimson-500 mr-1.5"></i><span id="modal-gal-loc">Lokasi</span></span>
+                        </div>
+                        <p id="modal-gal-desc" class="text-sm text-gray-300 leading-relaxed">Deskripsi lengkap kegiatan...</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+                        <span>Dokumentasi Divisi Humas & Media</span>
+                        <button onclick="closeGalleryModal()" class="px-4 py-2 rounded-xl bg-dark-700 hover:bg-crimson-600 text-white font-semibold transition-colors">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: DETAIL LAPORAN KEGIATAN ==================== -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm overflow-y-auto">
+        <div id="printable-report-area" class="relative w-full max-w-2xl rounded-3xl bg-dark-800 border border-white/15 p-6 sm:p-8 shadow-2xl my-8">
+            <!-- Header Modal -->
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="rep-modal-type" class="px-2.5 py-0.5 rounded-md bg-crimson-600/20 text-crimson-400 text-xs font-bold uppercase">Kegiatan Rutin</span>
+                        <span id="rep-modal-status" class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-xs font-bold">Terlaksana</span>
+                    </div>
+                    <h3 id="rep-modal-title" class="text-xl sm:text-2xl font-extrabold text-white">Judul Laporan Kegiatan</h3>
+                </div>
+                <button onclick="closeReportModal()" aria-label="Tutup Laporan" class="no-print w-9 h-9 rounded-xl bg-dark-700 hover:bg-crimson-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 py-4 border-b border-white/10 text-xs">
+                <div>
+                    <span class="text-gray-400 block">Tanggal Pelaksanaan</span>
+                    <span id="rep-modal-date" class="font-bold text-white text-sm mt-0.5 block">-</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 block">Lokasi Kegiatan</span>
+                    <span id="rep-modal-loc" class="font-bold text-white text-sm mt-0.5 block">-</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1">
+                    <span class="text-gray-400 block">Penanggung Jawab</span>
+                    <span id="rep-modal-pic" class="font-bold text-white text-sm mt-0.5 block">-</span>
+                </div>
+            </div>
+
+            <!-- Content Body -->
+            <div class="py-5 space-y-5 text-sm">
+                <div>
+                    <h4 class="font-bold text-white mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-crimson-500"></i> Ringkasan & Capaian Program
+                    </h4>
+                    <p id="rep-modal-summary" class="text-gray-300 leading-relaxed">-</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-2xl bg-dark-900 border border-white/10">
+                        <span class="text-xs text-gray-400 block">Total Partisipan / Penerima Manfaat</span>
+                        <span id="rep-modal-participants" class="text-lg font-extrabold text-white mt-1 block">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dark-900 border border-white/10">
+                        <span class="text-xs text-gray-400 block">Realisasi Anggaran Dana</span>
+                        <span id="rep-modal-budget" class="text-lg font-extrabold text-crimson-400 mt-1 block">-</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-crimson-500"></i> Evaluasi & Tindak Lanjut
+                    </h4>
+                    <p id="rep-modal-eval" class="text-gray-300 leading-relaxed bg-dark-900/70 p-4 rounded-xl border border-white/5">-</p>
+                </div>
+            </div>
+
+            <!-- Footer Modal Actions -->
+            <div class="no-print pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button onclick="downloadReportSummary()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 border border-white/10 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-solid fa-download text-crimson-500"></i>
+                    <span>Unduh Ringkasan (.TXT)</span>
+                </button>
+                <button onclick="window.print()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-crimson-600/20 transition-colors">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Cetak Laporan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM NOTIFICATION TOAST (NO ALERT()) ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-4 rounded-2xl bg-dark-800 border border-crimson-500/50 shadow-2xl text-white">
+            <div class="w-8 h-8 rounded-xl bg-crimson-600 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-sm"></i>
+            </div>
+            <div>
+                <h5 id="toast-title" class="text-sm font-bold">Berhasil Terkirim!</h5>
+                <p id="toast-message" class="text-xs text-gray-300">Data Anda telah diterima oleh pengurus Forum Pemuda RT03.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: LOGIN KHUSUS ADMIN ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-dark-800 border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeAdminLoginModal()" aria-label="Tutup Login Admin" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-dark-700 hover:bg-crimson-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-crimson-600/20 border border-crimson-500/40 text-crimson-500 flex items-center justify-center mx-auto mb-3 text-2xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-white">Login Pengurus / Admin</h3>
+                <p class="text-xs text-gray-400 mt-1">Khusus pengurus untuk mengelola data anggota, galeri foto, dan laporan kegiatan. Umum & anggota tidak perlu login.</p>
+            </div>
+
+            <form id="admin-login-form" class="space-y-4">
+                <div>
+                    <label for="admin-username" class="block text-xs font-semibold text-gray-300 mb-1.5">Username Admin</label>
+                    <input type="text" id="admin-username" required placeholder="Masukkan username admin" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-crimson-500">
+                </div>
+                <div>
+                    <label for="admin-password" class="block text-xs font-semibold text-gray-300 mb-1.5">Kata Sandi</label>
+                    <div class="relative">
+                        <input type="password" id="admin-password" required placeholder="Masukkan kata sandi" class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-crimson-500 pr-11">
+                        <button type="button" onclick="toggleAdminPassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm">
+                            <i id="admin-eye-icon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-login-error" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/40 text-xs text-red-300">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i> Username atau kata sandi salah!
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg shadow-crimson-600/25 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Masuk ke Panel Input Data</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: PANEL INPUT DATA ADMIN ==================== -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-dark-800 border border-white/15 p-6 sm:p-8 shadow-2xl my-8">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-crimson-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white">Panel Input Data Admin</h3>
+                        <p class="text-xs text-gray-400">Tambahkan data baru langsung ke halaman publik Forum Pemuda RT03</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminDashboard()" aria-label="Tutup Panel Admin" class="w-9 h-9 rounded-xl bg-dark-700 hover:bg-crimson-600 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs Pilihan Input -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-5 bg-dark-900 p-1.5 rounded-2xl border border-white/10">
+                <button type="button" onclick="switchAdminTab('gallery')" id="adm-tab-gallery" class="adm-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold bg-crimson-600 text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Foto Kegiatan</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('report')" id="adm-tab-report" class="adm-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Laporan / Event</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('member')" id="adm-tab-member" class="adm-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Data Anggota</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('structure')" id="adm-tab-structure" class="adm-tab-btn py-2.5 px-3 rounded-xl text-xs font-bold text-gray-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>Edit Struktur</span>
+                </button>
+            </div>
+
+            <!-- FORM 1: INPUT GALERI FOTO KEGIATAN -->
+            <form id="form-add-gallery" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Judul Kegiatan *</label>
+                        <input type="text" id="inp-gal-title" required placeholder="Contoh: Kerja Bakti Saluran Air" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Kategori *</label>
+                        <select id="inp-gal-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                            <option value="Bakti Sosial">Bakti Sosial</option>
+                            <option value="Pelatihan">Pelatihan</option>
+                            <option value="Olahraga & Seni">Olahraga & Seni</option>
+                            <option value="Rapat Kerja">Rapat Kerja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Tanggal Kegiatan *</label>
+                        <input type="text" id="inp-gal-date" required placeholder="Contoh: 14 Desember 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Lokasi *</label>
+                        <input type="text" id="inp-gal-loc" required placeholder="Contoh: Lingkungan RT03" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Pilih Foto dari Perangkat atau Tautan URL *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-dark-900 hover:bg-dark-700 border border-dashed border-crimson-500/50 text-xs text-gray-200 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-upload text-crimson-500"></i>
+                            <span id="gal-file-label">Unggah Foto dari HP/PC</span>
+                            <input type="file" id="inp-gal-file" accept="image/*" class="hidden">
+                        </label>
+                        <input type="text" id="inp-gal-url" placeholder="Atau tempel link gambar (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-xs text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Deskripsi Singkat Kegiatan *</label>
+                    <textarea id="inp-gal-desc" rows="3" required placeholder="Ceritakan jalannya kegiatan secara singkat..." class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg shadow-crimson-600/20 transition-all">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Publikasikan ke Galeri Foto
+                </button>
+            </form>
+
+            <!-- FORM 2: INPUT LAPORAN KEGIATAN / EVENT -->
+            <form id="form-add-report" class="hidden space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Jenis Laporan *</label>
+                        <select id="inp-rep-type" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                            <option value="rutin">Kegiatan Rutin</option>
+                            <option value="event">Event / Acara Besar</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Status Pelaksanaan *</label>
+                        <select id="inp-rep-status" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                            <option value="Terlaksana">Terlaksana</option>
+                            <option value="Berjalan">Berjalan</option>
+                            <option value="Mendatang">Mendatang</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Kegiatan / Event *</label>
+                    <input type="text" id="inp-rep-title" required placeholder="Contoh: Rapat Koordinasi Persiapan Ramadhan" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Tanggal *</label>
+                        <input type="text" id="inp-rep-date" required placeholder="20 Desember 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Lokasi *</label>
+                        <input type="text" id="inp-rep-loc" required placeholder="Sekretariat RT03" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Penanggung Jawab *</label>
+                        <input type="text" id="inp-rep-pic" required placeholder="Nama Pengurus" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Total Partisipan *</label>
+                        <input type="text" id="inp-rep-part" required placeholder="Contoh: 35 Anggota & Warga" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Realisasi Anggaran *</label>
+                        <input type="text" id="inp-rep-budget" required placeholder="Contoh: Rp 500.000 (Kas Pemuda)" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Ringkasan Hasil Kegiatan *</label>
+                    <textarea id="inp-rep-summary" rows="2" required placeholder="Uraikan hasil utama kegiatan..." class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Evaluasi & Tindak Lanjut *</label>
+                    <textarea id="inp-rep-eval" rows="2" required placeholder="Catatan evaluasi untuk kegiatan berikutnya..." class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg shadow-crimson-600/20 transition-all">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Simpan Laporan Kegiatan
+                </button>
+            </form>
+
+            <!-- FORM 3: INPUT DATA ANGGOTA -->
+            <form id="form-add-member" class="hidden space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Lengkap Anggota *</label>
+                        <input type="text" id="inp-mem-name" required placeholder="Contoh: Hendra Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Tahun Keanggotaan *</label>
+                        <input type="text" id="inp-mem-year" required placeholder="Contoh: 2026" value="2026" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Foto Profil Anggota (Opsional)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-dark-900 hover:bg-dark-700 border border-dashed border-crimson-500/50 text-xs text-gray-200 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-upload text-crimson-500"></i>
+                            <span id="mem-file-label">Unggah Foto dari HP/PC</span>
+                            <input type="file" id="inp-mem-file" accept="image/*" class="hidden">
+                        </label>
+                        <input type="text" id="inp-mem-url" placeholder="Atau tempel link foto profil" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-xs text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg shadow-crimson-600/20 transition-all">
+                    <i class="fa-solid fa-plus mr-1.5"></i> Tambahkan ke Direktori Anggota
+                </button>
+            </form>
+
+            <!-- FORM 4: EDIT & TAMBAH STRUKTUR ORGANISASI -->
+            <form id="form-edit-structure" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Pilih Jabatan (Edit atau Tambah Baru) *</label>
+                    <select id="inp-str-id" onchange="populateStructureForm()" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                        <!-- Options populated dynamically via JS -->
+                    </select>
+                </div>
+
+                <!-- Field Nama Jabatan & Baris Tampilan (Muncul saat mode Tambah Baru atau saat Edit) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Jabatan *</label>
+                        <input type="text" id="inp-str-role" required placeholder="Contoh: Koord. Olahraga & Seni" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Posisi Baris Struktur *</label>
+                        <select id="inp-str-tier" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                            <option value="bottom">Baris Bidang / Divisi (Bawah)</option>
+                            <option value="top">Baris Pimpinan Inti (Atas)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Nama Pengurus *</label>
+                        <input type="text" id="inp-str-name" required placeholder="Nama lengkap pengurus" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1">Keterangan Tugas / Bidang *</label>
+                        <input type="text" id="inp-str-desc" required placeholder="Deskripsi singkat tugas" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Foto Profil Pengurus (Opsional)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-dark-900 hover:bg-dark-700 border border-dashed border-crimson-500/50 text-xs text-gray-200 cursor-pointer transition-colors">
+                            <i class="fa-solid fa-upload text-crimson-500"></i>
+                            <span id="str-file-label">Unggah Foto dari HP/PC</span>
+                            <input type="file" id="inp-str-file" accept="image/*" class="hidden">
+                        </label>
+                        <input type="text" id="inp-str-url" placeholder="Atau tempel link foto baru" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-xs text-white focus:outline-none focus:border-crimson-500">
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-str-submit" class="w-full py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm shadow-lg shadow-crimson-600/20 transition-all">
+                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Struktur
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // -------------------- DATA MOCKUP --------------------
+        let structureData = [
+            {
+                id: "ketua",
+                tier: "top",
+                role: "Ketua Umum",
+                name: "Ansori Abdillah",
+                desc: "Koordinasi Umum, Kebijakan Strategis & Kemitraan Eksternal",
+                photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80",
+                initials: "AA"
+            },
+            {
+                id: "wakil",
+                tier: "top",
+                role: "Wakil Ketua",
+                name: "Cepi Muhidayat",
+                desc: "Pengawasan Internal, Pengembangan SDM & Kaderisasi",
+                photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80",
+                initials: "CM"
+            },
+            {
+                id: "sekretaris",
+                tier: "bottom",
+                role: "Sekretaris",
+                name: "Helmy Abdillah",
+                desc: "Administrasi, Persuratan & Arsip",
+                photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+                initials: "HA"
+            },
+            {
+                id: "bendahara",
+                tier: "bottom",
+                role: "Bendahara",
+                name: "Elisa",
+                desc: "Keuangan, Anggaran & Transparansi",
+                photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80",
+                initials: "EL"
+            },
+            {
+                id: "humas",
+                tier: "bottom",
+                role: "Humas",
+                name: "Zulvan",
+                desc: "Publikasi Digital & Dokumentasi",
+                photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+                initials: "ZV"
+            },
+            {
+                id: "sosial",
+                tier: "bottom",
+                role: "Sosial & Lingkungan",
+                name: "Aris",
+                desc: "Bakti Sosial & Tanggap Bencana",
+                photo: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
+                initials: "AR"
+            }
+        ];
+
+        let membersData = [
+            { id: 1, name: "Raka Nugraha", joined: "2023", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", initials: "RN" },
+            { id: 2, name: "Putri Maharani", joined: "2022", photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80", initials: "PM" },
+            { id: 3, name: "Dimas Anggara", joined: "2023", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80", initials: "DA" },
+            { id: 4, name: "Aulia Zahra", joined: "2024", photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80", initials: "AZ" },
+            { id: 5, name: "Ilham Maulana", joined: "2022", photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80", initials: "IM" },
+            { id: 6, name: "Nisa Fitriani", joined: "2023", photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80", initials: "NF" },
+            { id: 7, name: "Galih Permana", joined: "2021", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80", initials: "GP" },
+            { id: 8, name: "Tari Wulandari", joined: "2024", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80", initials: "TW" }
+        ];
+
+        let galleryData = [
+            {
+                id: 1,
+                title: "Bakti Sosial & Santunan Anak Yatim",
+                category: "Bakti Sosial",
+                date: "15 November 2026",
+                location: "Aula Balai Desa & Panti Asuhan",
+                image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
+                description: "Penyaluran 150 paket sembako, perlengkapan sekolah, serta layanan pemeriksaan kesehatan gratis hasil kolaborasi pemuda bersama donatur lokal."
+            },
+            {
+                id: 2,
+                title: "Workshop Digital Marketing & Desain UMKM",
+                category: "Pelatihan",
+                date: "02 November 2026",
+                location: "Ruang Kreatif Gedung Pemuda",
+                image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80",
+                description: "Pelatihan intensif bagi 45 pelaku usaha muda dalam mengoptimalkan media sosial, fotografi produk menggunakan smartphone, dan manajemen pembukuan digital."
+            },
+            {
+                id: 3,
+                title: "Turnamen Futsal Pemuda Cup 2026",
+                category: "Olahraga & Seni",
+                date: "18 Oktober 2026",
+                location: "GOR Tunas Bangsa",
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80",
+                description: "Kompetisi futsal antar RW se-kecamatan yang diikuti oleh 24 tim pemuda untuk mempererat sportivitas, solidaritas, dan menjaring bibit atlet daerah."
+            },
+            {
+                id: 4,
+                title: "Rapat Kerja & Evaluasi Triwulan III",
+                category: "Rapat Kerja",
+                date: "04 Oktober 2026",
+                location: "Sekretariat Forum Pemuda RT03",
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+                description: "Pembahasan laporan pertanggungjawaban program kerja triwulan III, audit transparansi kas organisasi, serta pematangan panitia Festival Pemuda akhir tahun."
+            },
+            {
+                id: 5,
+                title: "Aksi Bersih Sungai & Penanaman 500 Bibit Pohon",
+                category: "Bakti Sosial",
+                date: "20 September 2026",
+                location: "Bantaran Sungai Citanduy",
+                image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80",
+                description: "Gerakan peduli lingkungan melibatkan 80 anggota pemuda dan warga sekitar untuk membersihkan sampah plastik serta penghijauan area resapan air."
+            },
+            {
+                id: 6,
+                title: "Pentas Seni Akustik & Pameran Karya Pemuda",
+                category: "Olahraga & Seni",
+                date: "17 Agustus 2026",
+                location: "Lapangan Merdeka",
+                image: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80",
+                description: "Panggung ekspresi seni musik akustik, pembacaan puisi kebangsaan, dan pameran lukisan karya pemuda dalam memeriahkan HUT Kemerdekaan RI."
+            }
+        ];
+
+        let reportsData = [
+            // KEGIATAN RUTIN
+            {
+                id: 101,
+                type: "rutin",
+                title: "Rapat Evaluasi Bulanan & Koordinasi Divisi",
+                date: "06 Desember 2026",
+                location: "Sekretariat Forum Pemuda RT03",
+                status: "Terlaksana",
+                pic: "Helmy Abdillah (Sekretaris)",
+                summary: "Evaluasi progres program tiap divisi bulan November, pengecekan saldo kas bulanan, dan pembagian tugas kepanitiaan akhir tahun.",
+                participants: "42 Pengurus & Anggota",
+                budget: "Rp 350.000 (Konsumsi Rapat)",
+                evaluation: "Tingkat kehadiran pengurus mencapai 91%. Seluruh divisi telah menyelesaikan target bulanan tepat waktu."
+            },
+            {
+                id: 102,
+                type: "rutin",
+                title: "Kerja Bakti Lingkungan & Pengelolaan Bank Sampah",
+                date: "22 November 2026",
+                location: "Lingkungan RT03 & Sekitarnya",
+                status: "Terlaksana",
+                pic: "Aris (Sosial & Lingkungan)",
+                summary: "Pembersihan saluran drainase menjelang musim hujan serta penimbangan sampah anorganik terpilah dari 65 kepala keluarga.",
+                participants: "58 Anggota & Warga",
+                budget: "Rp 600.000 (Peralatan Kebersihan)",
+                evaluation: "Terkumpul 320 kg sampah anorganik bernilai ekonomis yang langsung disetorkan ke bank sampah induk."
+            },
+            {
+                id: 103,
+                type: "rutin",
+                title: "Kelas Pelatihan Digital & Desain Grafis Pemuda",
+                date: "15 Desember 2026",
+                location: "Ruang Kreatif Gedung Pemuda",
+                status: "Berjalan",
+                pic: "Zulvan (Humas)",
+                summary: "Sesi mentoring rutin mingguan untuk meningkatkan keterampilan editing video pendek dan pembuatan konten kreatif bagi anggota baru.",
+                participants: "30 Peserta Terdaftar",
+                budget: "Rp 450.000 (Modul & Internet)",
+                evaluation: "Peserta sangat antusias; 80% peserta sudah mampu membuat poster publikasi kegiatan secara mandiri."
+            },
+            // EVENT / ACARA BESAR
+            {
+                id: 201,
+                type: "event",
+                title: "Festival Pemuda & Bazar UMKM RT03 2026",
+                date: "28 Desember 2026",
+                location: "Lapangan Utama Kecamatan",
+                status: "Mendatang",
+                pic: "Ansori Abdillah & Cepi Muhidayat",
+                summary: "Event akbar penutup tahun yang menghadirkan 40 stan kuliner & kriya UMKM muda, talkshow kewirausahaan, serta pentas musik pemuda.",
+                participants: "Target 1.500+ Pengunjung",
+                budget: "Rp 18.500.000 (Sponsor & Kas)",
+                evaluation: "Persiapan teknis mencapai 85%. Seluruh stan bazar telah terisi penuh oleh pelaku usaha pemuda lokal."
+            },
+            {
+                id: 202,
+                type: "event",
+                title: "Turnamen Futsal Antar RT Pemuda Cup",
+                date: "18 Oktober 2026",
+                location: "GOR Tunas Bangsa",
+                status: "Terlaksana",
+                pic: "Cepi Muhidayat (Wakil Ketua)",
+                summary: "Kompetisi olahraga bergengsi antar RT selama 2 hari penuh yang memperebutkan piala bergilir Forum Pemuda RT03.",
+                participants: "24 Tim (288 Atlet Pemuda)",
+                budget: "Rp 12.200.000 (Tercatat & Diaudit)",
+                evaluation: "Acara berjalan tertib dan kondusif tanpa insiden. Menghasilkan pemasukan tiket parkir untuk kas sosial sebesar Rp 2.400.000."
+            },
+            {
+                id: 203,
+                type: "event",
+                title: "Bakti Sosial Akbar & Khitanan Massal",
+                date: "15 November 2026",
+                location: "Aula Balai Desa & Panti Asuhan",
+                status: "Terlaksana",
+                pic: "Aris (Sosial & Lingkungan)",
+                summary: "Penyaluran 150 paket sembako keluarga prasejahtera, santunan anak yatim, dan khitanan massal gratis bekerja sama dengan tim medis daerah.",
+                participants: "210 Penerima Manfaat",
+                budget: "Rp 24.750.000 (Donasi Publik)",
+                evaluation: "Seluruh dana donasi tersalurkan 100% sesuai sasaran dengan laporan keuangan terbuka yang dipublikasikan di papan sekretariat."
+            }
+        ];
+
+        // -------------------- STATE MANAGEMENT --------------------
+        let isAdminLoggedIn = false;
+        let currentMemberQuery = "";
+        let currentGalleryCategory = "Semua";
+        let currentReportTab = "rutin";
+        let currentReportStatus = "Semua";
+        let activeReportItem = null;
+        let uploadedGalleryBase64 = "";
+        let uploadedMemberBase64 = "";
+        let uploadedStructureBase64 = "";
+
+        // -------------------- ADMIN AUTH & PANEL LOGIC --------------------
+        function handleAdminNavClick() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard("gallery");
+            } else {
+                openAdminLoginModal();
+            }
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById("admin-login-error").classList.add("hidden");
+            const modal = document.getElementById("admin-login-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById("admin-login-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleAdminPassword() {
+            const passInput = document.getElementById("admin-password");
+            const eyeIcon = document.getElementById("admin-eye-icon");
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                passInput.type = "password";
+                eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            }
+        }
+
+        document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const userVal = document.getElementById("admin-username").value.trim();
+            const passVal = document.getElementById("admin-password").value;
+
+            if (userVal === "pemudart03" && passVal === "Adminpemudart03") {
+                isAdminLoggedIn = true;
+                updateAdminUI();
+                closeAdminLoginModal();
+                e.target.reset();
+                showToast("Login Admin Berhasil", "Selamat datang, Pengurus Forum Pemuda RT03.");
+            } else {
+                document.getElementById("admin-login-error").classList.remove("hidden");
+            }
+        });
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            updateAdminUI();
+            closeAdminDashboard();
+            showToast("Keluar dari Mode Admin", "Anda telah keluar dari akses pengurus.");
+        }
+
+        function updateAdminUI() {
+            const controlBar = document.getElementById("admin-control-bar");
+            const navText = document.getElementById("admin-nav-text");
+            const navIcon = document.getElementById("admin-nav-icon");
+            const mobileAdminText = document.getElementById("mobile-admin-text");
+
+            if (isAdminLoggedIn) {
+                controlBar.classList.remove("hidden");
+                navText.textContent = "Panel Admin";
+                navIcon.classList.replace("fa-lock", "fa-unlock-keyhole");
+                mobileAdminText.textContent = "Panel Admin";
+            } else {
+                controlBar.classList.add("hidden");
+                navText.textContent = "Admin";
+                navIcon.classList.replace("fa-unlock-keyhole", "fa-lock");
+                mobileAdminText.textContent = "Login Admin";
+            }
+
+            // Render ulang daftar agar tombol edit/hapus admin muncul/hilang otomatis
+            renderStructure();
+            renderMembers();
+            renderGallery();
+            renderReports();
+        }
+
+        function openAdminDashboard(tabName = "gallery", structureId = null) {
+            if (!isAdminLoggedIn) {
+                openAdminLoginModal();
+                return;
+            }
+            switchAdminTab(tabName);
+            if (tabName === "structure") {
+                refreshStructureDropdown(structureId || structureData[0]?.id || "__NEW__");
+            }
+            const modal = document.getElementById("admin-dashboard-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminDashboard() {
+            const modal = document.getElementById("admin-dashboard-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchAdminTab(tab) {
+            const forms = {
+                gallery: document.getElementById("form-add-gallery"),
+                report: document.getElementById("form-add-report"),
+                member: document.getElementById("form-add-member"),
+                structure: document.getElementById("form-edit-structure")
+            };
+            const tabs = {
+                gallery: document.getElementById("adm-tab-gallery"),
+                report: document.getElementById("adm-tab-report"),
+                member: document.getElementById("adm-tab-member"),
+                structure: document.getElementById("adm-tab-structure")
+            };
+
+            Object.keys(forms).forEach(key => {
+                if (key === tab) {
+                    forms[key].classList.remove("hidden");
+                    tabs[key].classList.add("bg-crimson-600", "text-white");
+                    tabs[key].classList.remove("text-gray-400");
+                } else {
+                    forms[key].classList.add("hidden");
+                    tabs[key].classList.remove("bg-crimson-600", "text-white");
+                    tabs[key].classList.add("text-gray-400");
+                }
+            });
+
+            if (tab === "structure") {
+                refreshStructureDropdown(document.getElementById("inp-str-id").value || structureData[0]?.id || "__NEW__");
+            }
+        }
+
+        function refreshStructureDropdown(selectedValue = null) {
+            const selectEl = document.getElementById("inp-str-id");
+            const currentVal = selectedValue || selectEl.value;
+
+            let optionsHtml = `<option value="__NEW__">+ Tambah Jabatan / Struktur Baru</option>`;
+            optionsHtml += structureData.map(s => `<option value="${s.id}">Edit: ${s.role} (${s.name})</option>`).join("");
+            selectEl.innerHTML = optionsHtml;
+
+            if (currentVal && (currentVal === "__NEW__" || structureData.some(s => s.id === currentVal))) {
+                selectEl.value = currentVal;
+            } else if (structureData.length > 0) {
+                selectEl.value = structureData[0].id;
+            } else {
+                selectEl.value = "__NEW__";
+            }
+
+            populateStructureForm();
+        }
+
+        function populateStructureForm() {
+            const selectedId = document.getElementById("inp-str-id").value;
+            const submitBtn = document.getElementById("btn-str-submit");
+
+            if (selectedId === "__NEW__") {
+                document.getElementById("inp-str-role").value = "";
+                document.getElementById("inp-str-tier").value = "bottom";
+                document.getElementById("inp-str-name").value = "";
+                document.getElementById("inp-str-desc").value = "";
+                document.getElementById("inp-str-url").value = "";
+                uploadedStructureBase64 = "";
+                document.getElementById("str-file-label").textContent = "Unggah Foto dari HP/PC";
+                submitBtn.innerHTML = `<i class="fa-solid fa-plus mr-1.5"></i> Tambahkan ke Struktur Organisasi`;
+                return;
+            }
+
+            const item = structureData.find(s => s.id === selectedId);
+            if (!item) return;
+
+            document.getElementById("inp-str-role").value = item.role;
+            document.getElementById("inp-str-tier").value = item.tier;
+            document.getElementById("inp-str-name").value = item.name;
+            document.getElementById("inp-str-desc").value = item.desc;
+            document.getElementById("inp-str-url").value = "";
+            uploadedStructureBase64 = "";
+            document.getElementById("str-file-label").textContent = "Unggah Foto dari HP/PC";
+            submitBtn.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan Struktur`;
+        }
+
+        // Handle File Upload Preview (Gallery, Member & Structure)
+        document.getElementById("inp-str-file").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById("str-file-label").textContent = file.name.slice(0, 20) + "...";
+            const reader = new FileReader();
+            reader.onload = (ev) => { uploadedStructureBase64 = ev.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        // Submit Edit atau Tambah Struktur Organisasi
+        document.getElementById("form-edit-structure").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const selectedId = document.getElementById("inp-str-id").value;
+            const newRole = document.getElementById("inp-str-role").value.trim();
+            const newTier = document.getElementById("inp-str-tier").value;
+            const newName = document.getElementById("inp-str-name").value.trim();
+            const newDesc = document.getElementById("inp-str-desc").value.trim();
+            const newUrl = document.getElementById("inp-str-url").value.trim();
+            const initials = newName.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+
+            if (selectedId === "__NEW__") {
+                const photoFinal = uploadedStructureBase64 || newUrl || `https://placehold.co/150x150/1a1a1a/ef4444?text=${initials}`;
+                structureData.push({
+                    id: "str_" + Date.now(),
+                    tier: newTier,
+                    role: newRole,
+                    name: newName,
+                    desc: newDesc,
+                    photo: photoFinal,
+                    initials: initials
+                });
+
+                uploadedStructureBase64 = "";
+                document.getElementById("str-file-label").textContent = "Unggah Foto dari HP/PC";
+                renderStructure();
+                closeAdminDashboard();
+                showToast("Struktur Ditambahkan", `Jabatan ${newRole} (${newName}) berhasil ditambahkan.`);
+                return;
+            }
+
+            const item = structureData.find(s => s.id === selectedId);
+            if (!item) return;
+
+            item.role = newRole;
+            item.tier = newTier;
+            item.name = newName;
+            item.desc = newDesc;
+            item.initials = initials;
+
+            if (uploadedStructureBase64) {
+                item.photo = uploadedStructureBase64;
+            } else if (newUrl) {
+                item.photo = newUrl;
+            }
+
+            uploadedStructureBase64 = "";
+            document.getElementById("str-file-label").textContent = "Unggah Foto dari HP/PC";
+            renderStructure();
+            closeAdminDashboard();
+            showToast("Struktur Diperbarui", `Data ${item.role} (${item.name}) berhasil disimpan.`);
+        });
+
+        function deleteStructure(id) {
+            structureData = structureData.filter(s => s.id !== id);
+            renderStructure();
+            showToast("Struktur Dihapus", "Jabatan pengurus telah dihapus dari struktur organisasi.");
+        }
+
+        document.getElementById("inp-gal-file").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById("gal-file-label").textContent = file.name.slice(0, 20) + "...";
+            const reader = new FileReader();
+            reader.onload = (ev) => { uploadedGalleryBase64 = ev.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("inp-mem-file").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            document.getElementById("mem-file-label").textContent = file.name.slice(0, 20) + "...";
+            const reader = new FileReader();
+            reader.onload = (ev) => { uploadedMemberBase64 = ev.target.result; };
+            reader.readAsDataURL(file);
+        });
+
+        // Submit Tambah Foto Kegiatan
+        document.getElementById("form-add-gallery").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const urlInput = document.getElementById("inp-gal-url").value.trim();
+            const finalImage = uploadedGalleryBase64 || urlInput || "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80";
+
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById("inp-gal-title").value.trim(),
+                category: document.getElementById("inp-gal-cat").value,
+                date: document.getElementById("inp-gal-date").value.trim(),
+                location: document.getElementById("inp-gal-loc").value.trim(),
+                image: finalImage,
+                description: document.getElementById("inp-gal-desc").value.trim()
+            };
+
+            galleryData.unshift(newItem);
+            uploadedGalleryBase64 = "";
+            document.getElementById("gal-file-label").textContent = "Unggah Foto dari HP/PC";
+            e.target.reset();
+            renderGallery();
+            closeAdminDashboard();
+            showToast("Foto Berhasil Ditambahkan", "Dokumentasi kegiatan baru telah tampil di Galeri.");
+        });
+
+        // Submit Tambah Laporan Kegiatan
+        document.getElementById("form-add-report").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const repType = document.getElementById("inp-rep-type").value;
+            const newReport = {
+                id: Date.now(),
+                type: repType,
+                title: document.getElementById("inp-rep-title").value.trim(),
+                date: document.getElementById("inp-rep-date").value.trim(),
+                location: document.getElementById("inp-rep-loc").value.trim(),
+                status: document.getElementById("inp-rep-status").value,
+                pic: document.getElementById("inp-rep-pic").value.trim(),
+                participants: document.getElementById("inp-rep-part").value.trim(),
+                budget: document.getElementById("inp-rep-budget").value.trim(),
+                summary: document.getElementById("inp-rep-summary").value.trim(),
+                evaluation: document.getElementById("inp-rep-eval").value.trim()
+            };
+
+            reportsData.unshift(newReport);
+            currentReportTab = repType;
+            document.querySelectorAll(".rep-tab-btn").forEach(b => {
+                if (b.dataset.type === repType) {
+                    b.classList.add("bg-crimson-600", "text-white", "shadow-lg", "shadow-crimson-600/20");
+                    b.classList.remove("bg-dark-800", "text-gray-400");
+                } else {
+                    b.classList.remove("bg-crimson-600", "text-white", "shadow-lg", "shadow-crimson-600/20");
+                    b.classList.add("bg-dark-800", "text-gray-400");
+                }
+            });
+
+            e.target.reset();
+            renderReports();
+            closeAdminDashboard();
+            showToast("Laporan Tersimpan", "Laporan kegiatan baru telah ditambahkan ke daftar.");
+        });
+
+        // Submit Tambah Anggota
+        document.getElementById("form-add-member").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById("inp-mem-name").value.trim();
+            const yearVal = document.getElementById("inp-mem-year").value.trim();
+            const urlVal = document.getElementById("inp-mem-url").value.trim();
+            const initials = nameVal.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2);
+            const photoFinal = uploadedMemberBase64 || urlVal || `https://placehold.co/120x120/1a1a1a/ef4444?text=${initials}`;
+
+            membersData.unshift({
+                id: Date.now(),
+                name: nameVal,
+                joined: yearVal,
+                photo: photoFinal,
+                initials: initials
+            });
+
+            uploadedMemberBase64 = "";
+            document.getElementById("mem-file-label").textContent = "Unggah Foto dari HP/PC";
+            e.target.reset();
+            renderMembers();
+            closeAdminDashboard();
+            showToast("Anggota Ditambahkan", `${nameVal} berhasil dimasukkan ke Direktori Anggota.`);
+        });
+
+        // Hapus Item (Khusus Admin)
+        function deleteMember(id) {
+            membersData = membersData.filter(m => m.id !== id);
+            renderMembers();
+            showToast("Data Dihapus", "Data anggota telah dihapus dari daftar.");
+        }
+
+        function deleteGallery(event, id) {
+            event.stopPropagation();
+            galleryData = galleryData.filter(g => g.id !== id);
+            renderGallery();
+            showToast("Foto Dihapus", "Dokumentasi foto telah dihapus dari galeri.");
+        }
+
+        function deleteReport(id) {
+            reportsData = reportsData.filter(r => r.id !== id);
+            renderReports();
+            showToast("Laporan Dihapus", "Data laporan kegiatan telah dihapus.");
+        }
+
+        // -------------------- MOBILE NAVBAR TOGGLE --------------------
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            if (isHidden) {
+                mobileMenu.classList.remove("hidden");
+                mobileMenuIcon.classList.replace("fa-bars", "fa-xmark");
+            } else {
+                mobileMenu.classList.add("hidden");
+                mobileMenuIcon.classList.replace("fa-xmark", "fa-bars");
+            }
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                mobileMenuIcon.classList.replace("fa-xmark", "fa-bars");
+            });
+        });
+
+        // -------------------- RENDER ORGANIZATION STRUCTURE --------------------
+        function renderStructure() {
+            const topGrid = document.getElementById("structure-top-grid");
+            const bottomGrid = document.getElementById("structure-bottom-grid");
+
+            const topItems = structureData.filter(s => s.tier === "top");
+            const bottomItems = structureData.filter(s => s.tier === "bottom");
+
+            topGrid.innerHTML = topItems.map(item => {
+                const isKetua = item.id === "ketua";
+                return `
+                    <div class="relative rounded-2xl bg-dark-900 ${isKetua ? "border-2 border-crimson-600/60 shadow-xl shadow-crimson-600/10 hover:border-crimson-500" : "border border-white/10 hover:border-crimson-500/50"} p-6 flex items-center gap-5 transition-all">
+                        <div class="relative shrink-0">
+                            <img src="${item.photo}" alt="${item.role}" onerror="this.src='https://placehold.co/150x150/1a1a1a/ef4444?text=${item.initials}'" class="w-20 h-20 rounded-2xl object-cover border-2 ${isKetua ? "border-crimson-500" : "border-white/20"}">
+                            <span class="absolute -bottom-2 -right-2 w-7 h-7 rounded-lg ${isKetua ? "bg-crimson-600 text-white shadow" : "bg-dark-700 border border-white/20 text-crimson-500"} text-xs flex items-center justify-center">
+                                <i class="fa-solid ${isKetua ? "fa-crown" : "fa-shield-halved"}"></i>
+                            </span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md ${isKetua ? "bg-crimson-600/20 text-crimson-400" : "bg-white/10 text-gray-300"} text-xs font-bold mb-1">${item.role}</span>
+                            <h4 class="text-lg font-bold text-white truncate">${item.name}</h4>
+                            <p class="text-xs text-gray-400 mt-1">${item.desc}</p>
+                        </div>
+                        ${isAdminLoggedIn ? `
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                <button onclick="openAdminDashboard('structure', '${item.id}')" title="Edit ${item.role}" class="w-8 h-8 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="deleteStructure('${item.id}')" title="Hapus ${item.role}" class="w-8 h-8 rounded-lg bg-red-950/80 hover:bg-red-600 border border-red-500/30 text-red-300 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            bottomGrid.innerHTML = bottomItems.map(item => `
+                <div class="relative rounded-2xl bg-dark-900 border border-white/10 p-5 flex items-center gap-4 hover:border-crimson-500/40 transition-all">
+                    <img src="${item.photo}" alt="${item.role}" onerror="this.src='https://placehold.co/120x120/1a1a1a/ef4444?text=${item.initials}'" class="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-xs font-semibold text-crimson-400">${item.role}</span>
+                        <h4 class="text-base font-bold text-white truncate">${item.name}</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">${item.desc}</p>
+                    </div>
+                    ${isAdminLoggedIn ? `
+                        <div class="absolute top-2.5 right-2.5 flex items-center gap-1">
+                            <button onclick="openAdminDashboard('structure', '${item.id}')" title="Edit ${item.role}" class="w-7 h-7 rounded-lg bg-dark-800 hover:bg-crimson-600 border border-white/15 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-pen text-[11px]"></i>
+                            </button>
+                            <button onclick="deleteStructure('${item.id}')" title="Hapus ${item.role}" class="w-7 h-7 rounded-lg bg-red-950/80 hover:bg-red-600 border border-red-500/30 text-red-300 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-trash-can text-[11px]"></i>
+                            </button>
+                        </div>
+                    ` : ""}
+                </div>
+            `).join("");
+        }
+
+        // -------------------- RENDER MEMBERS DIRECTORY --------------------
+        function renderMembers() {
+            const grid = document.getElementById("members-grid");
+            const emptyState = document.getElementById("members-empty");
+
+            const filtered = membersData.filter(member => {
+                const q = currentMemberQuery.toLowerCase();
+                return member.name.toLowerCase().includes(q) || member.joined.toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(m => `
+                <div class="relative p-4 rounded-2xl bg-dark-800 border border-white/10 hover:border-crimson-500/50 transition-all flex items-center gap-4 group">
+                    <img 
+                        src="${m.photo}" 
+                        alt="${m.name}" 
+                        onerror="this.src='https://placehold.co/120x120/1a1a1a/ef4444?text=${m.initials}'" 
+                        class="w-14 h-14 rounded-xl object-cover border border-white/15 group-hover:border-crimson-500 transition-colors shrink-0"
+                    >
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-sm sm:text-base font-bold text-white truncate">${m.name}</h4>
+                        <span class="inline-flex items-center gap-1.5 text-xs text-gray-400 mt-1">
+                            <i class="fa-regular fa-calendar text-crimson-500 text-[11px]"></i>
+                            <span>Anggota sejak ${m.joined}</span>
+                        </span>
+                    </div>
+                    ${isAdminLoggedIn ? `
+                        <button onclick="deleteMember(${m.id})" title="Hapus Anggota" class="w-8 h-8 rounded-lg bg-red-950/80 hover:bg-red-600 text-red-300 hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    ` : ""}
+                </div>
+            `).join("");
+        }
+
+        // Search Member Input Listener
+        document.getElementById("member-search").addEventListener("input", (e) => {
+            currentMemberQuery = e.target.value;
+            renderMembers();
+        });
+
+        // -------------------- RENDER GALLERY & LIGHTBOX --------------------
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            const filtered = galleryData.filter(item => currentGalleryCategory === "Semua" || item.category === currentGalleryCategory);
+
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openGalleryModal(${item.id})" class="group cursor-pointer rounded-2xl bg-dark-800 border border-white/10 overflow-hidden hover:border-crimson-500/60 transition-all shadow-lg flex flex-col">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-dark-950">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.title}" 
+                            onerror="this.src='https://placehold.co/600x400/121212/ef4444?text=Dokumentasi+Forum+Pemuda+RT03'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-bold shadow">
+                            ${item.category}
+                        </span>
+                        ${isAdminLoggedIn ? `
+                            <button onclick="deleteGallery(event, ${item.id})" title="Hapus Foto" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-red-600 hover:bg-red-500 text-white flex items-center justify-center shadow-lg transition-colors z-10">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        ` : ""}
+                        <div class="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-black/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs text-gray-400 mb-1.5 flex items-center gap-2">
+                                <i class="fa-regular fa-calendar text-crimson-500"></i>
+                                <span>${item.date}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-crimson-400 transition-colors line-clamp-2">${item.title}</h3>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2">${item.description}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-semibold text-crimson-400">
+                            <span>Klik untuk perbesar</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.querySelectorAll(".gal-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".gal-filter-btn").forEach(b => {
+                    b.classList.remove("bg-crimson-600", "text-white");
+                    b.classList.add("bg-dark-800", "text-gray-400", "border", "border-white/10");
+                });
+                btn.classList.remove("bg-dark-800", "text-gray-400", "border", "border-white/10");
+                btn.classList.add("bg-crimson-600", "text-white");
+
+                currentGalleryCategory = btn.dataset.category;
+                renderGallery();
+            });
+        });
+
+        function openGalleryModal(id) {
+            const item = galleryData.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById("modal-gal-img").src = item.image;
+            document.getElementById("modal-gal-cat").textContent = item.category;
+            document.getElementById("modal-gal-title").textContent = item.title;
+            document.getElementById("modal-gal-date").textContent = item.date;
+            document.getElementById("modal-gal-loc").textContent = item.location;
+            document.getElementById("modal-gal-desc").textContent = item.description;
+
+            const modal = document.getElementById("gallery-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById("gallery-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // -------------------- RENDER REPORTS TABLE & MODAL --------------------
+        function getStatusBadge(status) {
+            if (status === "Terlaksana") {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/20"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Terlaksana</span>`;
+            } else if (status === "Berjalan") {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold border border-amber-500/20"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Berjalan</span>`;
+            } else {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-crimson-500/15 text-crimson-400 text-xs font-bold border border-crimson-500/20"><span class="w-1.5 h-1.5 rounded-full bg-crimson-400"></span>Mendatang</span>`;
+            }
+        }
+
+        function renderReports() {
+            const tbody = document.getElementById("reports-table-body");
+            const filtered = reportsData.filter(r => {
+                const matchType = r.type === currentReportTab;
+                const matchStatus = currentReportStatus === "Semua" || r.status === currentReportStatus;
+                return matchType && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-gray-400">Tidak ada laporan kegiatan dengan status "${currentReportStatus}".</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+                <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="py-4 px-6">
+                        <div class="font-bold text-white text-sm sm:text-base">${r.title}</div>
+                        <div class="text-xs text-gray-400 mt-1"><i class="fa-solid fa-location-dot text-crimson-500 mr-1"></i> ${r.location}</div>
+                    </td>
+                    <td class="py-4 px-6 text-gray-300 whitespace-nowrap text-xs sm:text-sm">${r.date}</td>
+                    <td class="py-4 px-6 whitespace-nowrap">${getStatusBadge(r.status)}</td>
+                    <td class="py-4 px-6">
+                        <div class="text-xs font-semibold text-white">${r.participants}</div>
+                        <div class="text-xs text-gray-400 line-clamp-1 max-w-xs mt-0.5">${r.summary}</div>
+                    </td>
+                    <td class="py-4 px-6 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center justify-end gap-2">
+                            <button onclick="openReportModal(${r.id})" class="px-3.5 py-2 rounded-xl bg-dark-800 hover:bg-crimson-600 border border-white/10 hover:border-crimson-500 text-xs font-semibold text-white transition-all inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>Lihat Detail Laporan</span>
+                            </button>
+                            ${isAdminLoggedIn ? `
+                                <button onclick="deleteReport(${r.id})" title="Hapus Laporan" class="p-2 rounded-xl bg-red-950/80 hover:bg-red-600 border border-red-500/30 text-red-300 hover:text-white text-xs transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            ` : ""}
+                        </div>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        document.querySelectorAll(".rep-tab-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".rep-tab-btn").forEach(b => {
+                    b.classList.remove("bg-crimson-600", "text-white", "shadow-lg", "shadow-crimson-600/20");
+                    b.classList.add("bg-dark-800", "text-gray-400");
+                });
+                btn.classList.remove("bg-dark-800", "text-gray-400");
+                btn.classList.add("bg-crimson-600", "text-white", "shadow-lg", "shadow-crimson-600/20");
+
+                currentReportTab = btn.dataset.type;
+                renderReports();
+            });
+        });
+
+        document.getElementById("status-filter").addEventListener("change", (e) => {
+            currentReportStatus = e.target.value;
+            renderReports();
+        });
+
+        function openReportModal(id) {
+            const item = reportsData.find(r => r.id === id);
+            if (!item) return;
+            activeReportItem = item;
+
+            document.getElementById("rep-modal-type").textContent = item.type === "rutin" ? "Kegiatan Rutin" : "Event / Acara Besar";
+            document.getElementById("rep-modal-status").textContent = item.status;
+            document.getElementById("rep-modal-title").textContent = item.title;
+            document.getElementById("rep-modal-date").textContent = item.date;
+            document.getElementById("rep-modal-loc").textContent = item.location;
+            document.getElementById("rep-modal-pic").textContent = item.pic;
+            document.getElementById("rep-modal-summary").textContent = item.summary;
+            document.getElementById("rep-modal-participants").textContent = item.participants;
+            document.getElementById("rep-modal-budget").textContent = item.budget;
+            document.getElementById("rep-modal-eval").textContent = item.evaluation;
+
+            const modal = document.getElementById("report-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeReportModal() {
+            const modal = document.getElementById("report-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function downloadReportSummary() {
+            if (!activeReportItem) return;
+            const r = activeReportItem;
+            const content = `====================================================
+LAPORAN RESMI KEGIATAN
+FORUM PEMUDA RT03
+====================================================
+Judul Kegiatan   : ${r.title}
+Kategori         : ${r.type === 'rutin' ? 'Kegiatan Rutin' : 'Event / Acara Besar'}
+Status           : ${r.status}
+Tanggal          : ${r.date}
+Lokasi           : ${r.location}
+Penanggung Jawab : ${r.pic}
+Partisipan       : ${r.participants}
+Realisasi Dana   : ${r.budget}
+
+RINGKASAN PELAKSANAAN:
+${r.summary}
+
+EVALUASI & TINDAK LANJUT:
+${r.evaluation}
+====================================================
+Dicetak dari Portal Resmi Forum Pemuda RT03`;
+
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Laporan_${r.title.replace(/[^a-zA-Z0-9]/g, "_")}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast("Ringkasan Diunduh", "File ringkasan laporan berhasil diunduh ke perangkat Anda.");
+        }
+
+        // -------------------- CUSTOM TOAST NOTIFICATION --------------------
+        function showToast(title, message) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-title").textContent = title;
+            document.getElementById("toast-message").textContent = message;
+
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 4000);
+        }
+
+        // -------------------- CLOSE MODALS ON BACKDROP / ESCAPE KEY --------------------
+        document.getElementById("gallery-modal").addEventListener("click", (e) => {
+            if (e.target.id === "gallery-modal") closeGalleryModal();
+        });
+
+        document.getElementById("report-modal").addEventListener("click", (e) => {
+            if (e.target.id === "report-modal") closeReportModal();
+        });
+
+        document.getElementById("admin-login-modal").addEventListener("click", (e) => {
+            if (e.target.id === "admin-login-modal") closeAdminLoginModal();
+        });
+
+        document.getElementById("admin-dashboard-modal").addEventListener("click", (e) => {
+            if (e.target.id === "admin-dashboard-modal") closeAdminDashboard();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeGalleryModal();
+                closeReportModal();
+                closeAdminLoginModal();
+                closeAdminDashboard();
+            }
+        });
+
+        // -------------------- INITIALIZE ON LOAD --------------------
+        window.addEventListener("DOMContentLoaded", () => {
+            renderStructure();
+            renderMembers();
+            renderGallery();
+            renderReports();
+        });
+    </script>
+</body>
+</html>
